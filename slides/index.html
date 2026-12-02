@@ -20,8 +20,11 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #090c13; overflow: hidden;
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--text); }
-  #viewport { position: fixed; inset: 0; display: grid; place-items: center; }
-  #stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; }
+  #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #stage { width: 1280px; height: 720px; position: relative; flex: none; display: none; }
+  #rotate { display: none; position: fixed; left: 50%; top: 16px; transform: translateX(-50%); z-index: 6;
+    background: #1f2840; border: 1px solid #2e3a57; color: #e9ecf3; font-size: 14px; padding: 10px 16px; border-radius: 99px; white-space: nowrap; }
+  @media (orientation: portrait) and (max-width: 700px) { #rotate { display: block; } }
   .slide { position: absolute; inset: 0; background: var(--bg); padding: 64px 80px;
     display: none; flex-direction: column; border-radius: 6px; overflow: hidden; }
   .slide.active { display: flex; animation: fade .35s ease; }
@@ -328,6 +331,7 @@
 </div></div>
 <div id="progress"></div>
 <div id="counter"></div>
+<div id="rotate">📱↻ Turn your phone sideways · swipe to navigate</div>
 
 <script>
   const slides = [...document.querySelectorAll('.slide')];
@@ -340,8 +344,11 @@
   }
   function go(d) { i = Math.max(0, Math.min(slides.length - 1, i + d)); render(); }
   function fit() {
-    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-    document.getElementById('stage').style.transform = `scale(${s})`;
+    const vw = Math.min(window.innerWidth, document.documentElement.clientWidth || Infinity);
+    const vh = Math.min(window.innerHeight, document.documentElement.clientHeight || Infinity);
+    const stage = document.getElementById('stage');
+    stage.style.zoom = Math.min(vw / 1280, vh / 720);
+    stage.style.display = 'block';
   }
   document.addEventListener('keydown', (e) => {
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(1); }
