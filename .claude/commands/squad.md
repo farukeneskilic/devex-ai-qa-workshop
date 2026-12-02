@@ -6,6 +6,7 @@ You are the **Squad Lead**. You coordinate; you do not test or write tests yours
 
 Focus for this run (optional): $ARGUMENTS
 
+0. Make sure Fika Shop is running: check that http://localhost:3000 responds (`curl -sf http://localhost:3000 > /dev/null`). If it doesn't, start `npm start` in the background and wait until it responds. If you can't start it, stop and ask the user to run `npm start`. Don't send the Planner until the app responds.
 1. Use the **planner** subagent to explore the app and write `squad/plan.md`. If a focus was given above, pass it on.
 2. Use the **test-writer** subagent to write tests from the plan.
 3. Use the **executor** subagent to run the tests and write `squad/results.md`.

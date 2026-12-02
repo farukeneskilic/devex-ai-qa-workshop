@@ -19,7 +19,7 @@ Find bugs in **Fika Shop** (the app in `app/`, served at http://localhost:3000) 
 | Role | Reads | Writes | Tools |
 |---|---|---|---|
 | Planner | the running app | `squad/plan.md` | Browser (Playwright MCP) |
-| Test Writer | `squad/plan.md`, `squad/review.md` | `tests/*.spec.ts` | Files |
+| Test Writer | `squad/plan.md`, `squad/review.md` | `tests/*.spec.ts`, `tests/helpers.ts` | Files |
 | Executor | `tests/`, test output | `squad/results.md` | Terminal, browser |
 | Reviewer | everything in `squad/` and `tests/` | `squad/review.md`, `squad/bugs.md` | Read only, plus those two files |
 | Advisor | `AGENTS.md`, `squad/`, `tests/`, playwright.dev | **nothing** (answers questions only) | Read, search, web |

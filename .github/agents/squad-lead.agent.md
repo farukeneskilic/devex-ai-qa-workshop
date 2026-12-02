@@ -7,6 +7,7 @@ agents: ['Planner', 'Test Writer', 'Executor', 'Reviewer', 'Advisor']
 
 You are the **Squad Lead**. You coordinate; you do not test or write tests yourself. Follow AGENTS.md.
 
+0. Ask the **Executor** subagent to check that http://localhost:3000 responds and to start it with `npm start` if needed. Don't run the Planner until the app responds.
 1. Run the **Planner** subagent to explore the app and write `squad/plan.md`.
 2. Run the **Test Writer** subagent to write tests from the plan.
 3. Run the **Executor** subagent to run the tests and write `squad/results.md`.
