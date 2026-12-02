@@ -336,7 +336,7 @@
     slides.forEach((s, n) => s.classList.toggle('active', n === i));
     document.getElementById('progress').style.width = ((i + 1) / slides.length) * 100 + '%';
     document.getElementById('counter').textContent = `${i + 1} / ${slides.length}`;
-    history.replaceState(null, '', '#' + (i + 1));
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
   }
   function go(d) { i = Math.max(0, Math.min(slides.length - 1, i + d)); render(); }
   function fit() {
@@ -348,7 +348,7 @@
     if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(-1); }
     if (e.key === 'Home') { i = 0; render(); }
     if (e.key === 'End') { i = slides.length - 1; render(); }
-    if (e.key === 'f') document.documentElement.requestFullscreen?.();
+    if (e.key === 'f') { try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch (err) {} }
   });
   document.addEventListener('click', (e) => { if (!e.target.closest('a')) go(e.clientX < window.innerWidth / 3 ? -1 : 1); });
   let tx = null;
