@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fika Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>☕ Fika Shop</h1>
+    <nav id="nav" hidden>
+      <button id="nav-products" type="button">Products</button>
+      <button id="nav-cart" type="button">Cart <span id="cart-badge" data-testid="cart-badge">0</span></button>
+      <button id="logout" type="button">Log out</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Login -->
+    <section id="login-view">
+      <h2>Log in</h2>
+      <form id="login-form" novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" />
+        <button type="submit">Log in</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+      <p class="hint">Test users: <code>standard_user</code> / <code>fika123</code>, <code>locked_user</code> / <code>fika123</code></p>
+    </section>
+
+    <!-- Products -->
+    <section id="products-view" hidden>
+      <h2>Products</h2>
+      <ul id="product-list" class="grid"></ul>
+    </section>
+
+    <!-- Cart -->
+    <section id="cart-view" hidden>
+      <h2>Your cart</h2>
+      <p id="cart-empty">Your cart is empty.</p>
+      <table id="cart-table" hidden>
+        <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+        <tbody id="cart-rows"></tbody>
+      </table>
+      <div id="cart-summary" hidden>
+        <div class="discount">
+          <label for="discount-code">Discount code</label>
+          <input id="discount-code" />
+          <button id="apply-discount" type="button">Apply</button>
+          <p id="discount-message" role="status"></p>
+        </div>
+        <p>Subtotal: <strong id="subtotal">0 kr</strong></p>
+        <p>Discount: <strong id="discount">0 kr</strong></p>
+        <p>Total: <strong id="total" data-testid="cart-total">0 kr</strong></p>
+        <button id="to-checkout" type="button">Checkout</button>
+      </div>
+    </section>
+
+    <!-- Checkout -->
+    <section id="checkout-view" hidden>
+      <h2>Checkout</h2>
+      <form id="checkout-form" novalidate>
+        <label for="full-name">Full name</label>
+        <input id="full-name" autocomplete="name" />
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" />
+        <label for="postal-code">Postal code</label>
+        <input id="postal-code" inputmode="numeric" autocomplete="postal-code" />
+        <button type="submit">Place order</button>
+        <p id="checkout-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Confirmation -->
+    <section id="confirmation-view" hidden>
+      <h2>Thank you for your order!</h2>
+      <p>Order number: <strong id="order-number"></strong></p>
+      <p>Amount charged: <strong id="order-total" data-testid="order-total"></strong></p>
+      <button id="continue-shopping" type="button">Continue shopping</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

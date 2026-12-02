@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #faf6f1; color: #2b211b; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #6b3e26; color: #fff; }
+header h1 { margin: 0; font-size: 1.4rem; }
+nav button { margin-left: 8px; }
+main { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+form { display: grid; gap: 8px; max-width: 360px; }
+input { padding: 8px; border: 1px solid #c9b8a8; border-radius: 6px; }
+button { padding: 8px 14px; border: 0; border-radius: 6px; background: #c47a3a; color: #fff; cursor: pointer; }
+button:hover { background: #a9632a; }
+#cart-badge { background: #fff; color: #6b3e26; border-radius: 10px; padding: 0 7px; font-weight: 700; }
+.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+.card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.card h3 { margin: 0 0 4px; }
+.price { font-weight: 700; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 8px; text-align: left; border-bottom: 1px solid #eee; }
+.qty button { padding: 2px 8px; }
+.error { color: #b00020; min-height: 1.2em; }
+.hint { color: #7a6a5d; font-size: .9rem; }
+.discount { margin: 16px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

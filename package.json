@@ -1,0 +1,15 @@
+{
+  "name": "devex-ai-qa-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent Squad Challenge: multi-agent AI test automation workshop",
+  "scripts": {
+    "start": "node app/server.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

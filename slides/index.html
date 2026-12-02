@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agent Squad Challenge: DevEx in Test Automation with AI</title>
+<style>
+  :root {
+    --bg: #0f1420;
+    --panel: #171e2e;
+    --panel-2: #1f2840;
+    --line: #2e3a57;
+    --text: #e9ecf3;
+    --muted: #9aa5bd;
+    --accent: #f29b4b;
+    --accent-2: #5ec4b6;
+    --accent-3: #8f9bff;
+    --accent-4: #f27a8a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #090c13; overflow: hidden;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--text); }
+  #viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+  #stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; background: var(--bg); padding: 64px 80px;
+    display: none; flex-direction: column; border-radius: 6px; overflow: hidden; }
+  .slide.active { display: flex; animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .kicker { color: var(--accent); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 15px; margin-bottom: 12px; }
+  h1 { font-size: 64px; line-height: 1.05; margin: 0 0 20px; letter-spacing: -.02em; }
+  h2 { font-size: 44px; margin: 0 0 28px; letter-spacing: -.01em; }
+  p, li { font-size: 22px; line-height: 1.5; color: var(--text); }
+  .muted { color: var(--muted); }
+  ul { margin: 0; padding-left: 26px; }
+  li { margin-bottom: 10px; }
+  code { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; background: var(--panel-2);
+    padding: 2px 8px; border-radius: 5px; font-size: .88em; color: #ffd3a8; }
+  strong { color: #fff; }
+  .hl { color: var(--accent); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; }
+  .card h3 { margin: 0 0 10px; font-size: 24px; }
+  .card p { font-size: 19px; margin: 0; color: var(--muted); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .tag { display: inline-block; font-size: 14px; font-weight: 700; padding: 4px 10px; border-radius: 99px; margin-bottom: 12px; }
+
+  .title-slide { justify-content: center; background:
+      radial-gradient(900px 500px at 85% 15%, rgba(242,155,75,.18), transparent 60%),
+      radial-gradient(700px 500px at 5% 95%, rgba(94,196,182,.14), transparent 60%), var(--bg); }
+  .title-slide h1 { font-size: 84px; }
+  .title-slide .sub { font-size: 28px; color: var(--muted); max-width: 900px; }
+
+  .chat { font-family: "JetBrains Mono", Consolas, monospace; font-size: 17px; line-height: 1.6;
+    background: #0b0f18; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+  .chat .a { color: var(--accent-3); }
+  .chat .t { color: var(--accent); }
+  .chat .r { color: var(--accent-2); }
+  .chat .c { color: #6b7894; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 20px; }
+  td, th { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: .06em; }
+  .pts { font-weight: 800; color: var(--accent-2); white-space: nowrap; }
+  .neg { color: var(--accent-4); }
+
+  .big-number { font-size: 120px; font-weight: 800; color: var(--accent); line-height: 1; }
+
+  #progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--accent); transition: width .3s; z-index: 5; }
+  #counter { position: fixed; right: 18px; bottom: 12px; color: #55607a; font-size: 14px; z-index: 5; }
+  .footer { position: absolute; left: 80px; bottom: 28px; font-size: 14px; color: #55607a; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1. Title -->
+<section class="slide title-slide">
+  <div class="kicker">DevEx in Test Automation with AI · Workshop #1</div>
+  <h1>🏆 Agent Squad<br/>Challenge</h1>
+  <p class="sub">Build a team of AI agents that talk to each other, use real tools, and hunt bugs together.</p>
+  <p class="muted" style="font-size:18px;margin-top:40px">System Verification · AI-Streamer</p>
+</section>
+
+<!-- 2. What is MCP -->
+<section class="slide">
+  <div class="kicker">Part 1 · The plumbing</div>
+  <h2>What is MCP?</h2>
+  <div class="cols" style="grid-template-columns: 0.9fr 1.1fr; align-items:center">
+    <div>
+      <p><strong>Model Context Protocol</strong> is an open standard for connecting AI agents to tools and data.</p>
+      <p>Think <span class="hl">USB-C for AI</span>: build a tool once as an MCP server, and every AI client can plug into it.</p>
+      <p class="muted" style="font-size:19px">Before MCP: every AI app × every tool needed its own custom integration.</p>
+    </div>
+    <svg viewBox="0 0 640 400" width="640" height="400" aria-label="MCP architecture: AI clients connect through MCP to servers, which connect to real systems">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#5d6a88"/>
+        </marker>
+      </defs>
+      <!-- column labels -->
+      <text x="80" y="22" fill="#9aa5bd" font-size="14" text-anchor="middle" font-weight="700">AI CLIENTS</text>
+      <text x="320" y="22" fill="#9aa5bd" font-size="14" text-anchor="middle" font-weight="700">MCP SERVERS</text>
+      <text x="555" y="22" fill="#9aa5bd" font-size="14" text-anchor="middle" font-weight="700">REAL SYSTEMS</text>
+      <!-- clients -->
+      <g font-size="16" fill="#e9ecf3" text-anchor="middle">
+        <rect x="10" y="60" width="140" height="56" rx="10" fill="#1f2840" stroke="#8f9bff"/><text x="80" y="94">Claude Code</text>
+        <rect x="10" y="172" width="140" height="56" rx="10" fill="#1f2840" stroke="#8f9bff"/><text x="80" y="206">Copilot</text>
+        <rect x="10" y="284" width="140" height="56" rx="10" fill="#1f2840" stroke="#8f9bff"/><text x="80" y="318">Cursor</text>
+      </g>
+      <!-- protocol bar -->
+      <rect x="196" y="50" width="22" height="300" rx="11" fill="#f29b4b"/>
+      <text x="207" y="380" fill="#f29b4b" font-size="14" text-anchor="middle" font-weight="700">MCP</text>
+      <g stroke="#5d6a88" stroke-width="2" marker-end="url(#ar)">
+        <line x1="152" y1="88" x2="192" y2="88"/><line x1="152" y1="200" x2="192" y2="200"/><line x1="152" y1="312" x2="192" y2="312"/>
+      </g>
+      <!-- servers -->
+      <g font-size="16" fill="#e9ecf3" text-anchor="middle">
+        <rect x="250" y="44" width="140" height="50" rx="10" fill="#1f2840" stroke="#f29b4b"/><text x="320" y="75">Playwright</text>
+        <rect x="250" y="124" width="140" height="50" rx="10" fill="#1f2840" stroke="#f29b4b"/><text x="320" y="155">GitHub</text>
+        <rect x="250" y="204" width="140" height="50" rx="10" fill="#1f2840" stroke="#f29b4b"/><text x="320" y="235">Jira</text>
+        <rect x="250" y="284" width="140" height="50" rx="10" fill="#1f2840" stroke="#f29b4b"/><text x="320" y="315">Postgres</text>
+      </g>
+      <g stroke="#5d6a88" stroke-width="2" marker-end="url(#ar)">
+        <line x1="220" y1="69" x2="246" y2="69"/><line x1="220" y1="149" x2="246" y2="149"/>
+        <line x1="220" y1="229" x2="246" y2="229"/><line x1="220" y1="309" x2="246" y2="309"/>
+        <line x1="392" y1="69" x2="482" y2="69"/><line x1="392" y1="149" x2="482" y2="149"/>
+        <line x1="392" y1="229" x2="482" y2="229"/><line x1="392" y1="309" x2="482" y2="309"/>
+      </g>
+      <!-- systems -->
+      <g font-size="15" fill="#c6cde0" text-anchor="middle">
+        <rect x="486" y="44" width="140" height="50" rx="10" fill="#171e2e" stroke="#2e3a57"/><text x="556" y="75">🌐 Browser</text>
+        <rect x="486" y="124" width="140" height="50" rx="10" fill="#171e2e" stroke="#2e3a57"/><text x="556" y="155">📦 Repos, PRs</text>
+        <rect x="486" y="204" width="140" height="50" rx="10" fill="#171e2e" stroke="#2e3a57"/><text x="556" y="235">🎫 Tickets</text>
+        <rect x="486" y="284" width="140" height="50" rx="10" fill="#171e2e" stroke="#2e3a57"/><text x="556" y="315">🗄️ Test data</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 3. What a server gives the agent -->
+<section class="slide">
+  <div class="kicker">Part 1 · The plumbing</div>
+  <h2>What an MCP server gives an agent</h2>
+  <div class="three" style="margin-bottom:28px">
+    <div class="card"><span class="tag" style="background:rgba(242,155,75,.15);color:var(--accent)">TOOLS</span><h3>Actions</h3><p>Things the agent can do: click, run a query, open a PR.</p></div>
+    <div class="card"><span class="tag" style="background:rgba(94,196,182,.15);color:var(--accent-2)">RESOURCES</span><h3>Data</h3><p>Things the agent can read: files, tickets, schemas, logs.</p></div>
+    <div class="card"><span class="tag" style="background:rgba(143,155,255,.15);color:var(--accent-3)">PROMPTS</span><h3>Templates</h3><p>Ready-made instructions the server offers for common jobs.</p></div>
+  </div>
+  <div class="chat">
+    <div class="c">// Playwright MCP in action: the agent reads the page as an accessibility tree, not pixels</div>
+    <div><span class="a">agent</span> → <span class="t">browser_navigate</span>(url: "http://localhost:3000")</div>
+    <div><span class="a">agent</span> → <span class="t">browser_snapshot</span>() <span class="r">⇢ textbox "Username" [ref=e7] · button "Log in" [ref=e9] …</span></div>
+    <div><span class="a">agent</span> → <span class="t">browser_click</span>(ref: "e9") <span class="r">⇢ alert: "Username and password are required."</span></div>
+  </div>
+</section>
+
+<!-- 4. Why a squad -->
+<section class="slide">
+  <div class="kicker">Part 2 · The squad</div>
+  <h2>Why not just one agent?</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>😵 One agent does it all</h3>
+      <ul style="margin-top:12px">
+        <li>Context fills up and quality drops</li>
+        <li>Grades its own homework</li>
+        <li>Has every tool, so it can do anything (including the wrong thing)</li>
+        <li>Hard to see where it went wrong</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--accent)">
+      <h3>🤝 A squad of specialists</h3>
+      <ul style="margin-top:12px">
+        <li>Each agent has <strong>one job</strong> and a focused prompt</li>
+        <li><strong>Least privilege:</strong> only the tools it needs</li>
+        <li>A <strong>sceptical reviewer</strong> checks the others</li>
+        <li>Handoffs are files you can read and debug</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Squad diagram -->
+<section class="slide">
+  <div class="kicker">Part 2 · The squad</div>
+  <h2 style="margin-bottom:12px">Meet the squad</h2>
+  <svg viewBox="0 0 1120 520" width="1120" height="520" aria-label="Agent squad: Planner, Test Writer, Executor and Reviewer in a loop, sharing files in squad/">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8a96b3"/>
+      </marker>
+      <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#f27a8a"/>
+      </marker>
+    </defs>
+
+    <!-- Squad lead -->
+    <rect x="410" y="0" width="300" height="56" rx="28" fill="#1f2840" stroke="#e9ecf3" stroke-dasharray="5 5"/>
+    <text x="560" y="34" fill="#e9ecf3" font-size="19" text-anchor="middle" font-weight="700">🎬 Squad Lead (orchestrator)</text>
+    <line x1="560" y1="58" x2="560" y2="92" stroke="#55607a" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <!-- agents -->
+    <g font-family="inherit" text-anchor="middle">
+      <!-- Planner -->
+      <rect x="10" y="96" width="230" height="150" rx="16" fill="#171e2e" stroke="#f29b4b" stroke-width="2"/>
+      <text x="125" y="134" fill="#f29b4b" font-size="24" font-weight="800">🧭 Planner</text>
+      <text x="125" y="166" fill="#c6cde0" font-size="16">Explores the app,</text>
+      <text x="125" y="188" fill="#c6cde0" font-size="16">writes a risk-based plan</text>
+      <text x="125" y="226" fill="#8a96b3" font-size="14">🔧 Playwright MCP</text>
+
+      <!-- Writer -->
+      <rect x="300" y="96" width="230" height="150" rx="16" fill="#171e2e" stroke="#8f9bff" stroke-width="2"/>
+      <text x="415" y="134" fill="#8f9bff" font-size="24" font-weight="800">✍️ Test Writer</text>
+      <text x="415" y="166" fill="#c6cde0" font-size="16">Turns the plan into</text>
+      <text x="415" y="188" fill="#c6cde0" font-size="16">Playwright tests</text>
+      <text x="415" y="226" fill="#8a96b3" font-size="14">🔧 Files only</text>
+
+      <!-- Executor -->
+      <rect x="590" y="96" width="230" height="150" rx="16" fill="#171e2e" stroke="#5ec4b6" stroke-width="2"/>
+      <text x="705" y="134" fill="#5ec4b6" font-size="24" font-weight="800">▶️ Executor</text>
+      <text x="705" y="166" fill="#c6cde0" font-size="16">Runs tests, sorts</text>
+      <text x="705" y="188" fill="#c6cde0" font-size="16">app bug vs test problem</text>
+      <text x="705" y="226" fill="#8a96b3" font-size="14">🔧 Terminal + Playwright MCP</text>
+
+      <!-- Reviewer -->
+      <rect x="880" y="96" width="230" height="150" rx="16" fill="#171e2e" stroke="#f27a8a" stroke-width="2"/>
+      <text x="995" y="134" fill="#f27a8a" font-size="24" font-weight="800">🔍 Reviewer</text>
+      <text x="995" y="166" fill="#c6cde0" font-size="16">The sceptic: challenges</text>
+      <text x="995" y="188" fill="#c6cde0" font-size="16">tests, confirms bugs</text>
+      <text x="995" y="226" fill="#8a96b3" font-size="14">🔧 Read only</text>
+    </g>
+
+    <!-- forward arrows -->
+    <g stroke="#8a96b3" stroke-width="3" marker-end="url(#arr)">
+      <line x1="242" y1="171" x2="296" y2="171"/>
+      <line x1="532" y1="171" x2="586" y2="171"/>
+      <line x1="822" y1="171" x2="876" y2="171"/>
+    </g>
+
+    <!-- loop back -->
+    <path d="M995,248 C995,280 415,280 415,250" fill="none" stroke="#f27a8a" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrRed)"/>
+    <text x="705" y="312"fill="#f27a8a" font-size="17" text-anchor="middle" font-weight="700">VERDICT: CHANGES NEEDED → next round (max 3)</text>
+
+    <!-- blackboard -->
+    <rect x="160" y="330" width="800" height="170" rx="18" fill="#121826" stroke="#2e3a57" stroke-width="2"/>
+    <text x="560" y="366" fill="#e9ecf3" font-size="20" text-anchor="middle" font-weight="700">📋 squad/: the shared blackboard</text>
+    <g font-size="17" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace">
+      <rect x="190" y="392" width="170" height="44" rx="8" fill="#1f2840"/><text x="275" y="420" fill="#f29b4b">plan.md</text>
+      <rect x="380" y="392" width="170" height="44" rx="8" fill="#1f2840"/><text x="465" y="420" fill="#5ec4b6">results.md</text>
+      <rect x="570" y="392" width="170" height="44" rx="8" fill="#1f2840"/><text x="655" y="420" fill="#f27a8a">review.md</text>
+      <rect x="760" y="392" width="170" height="44" rx="8" fill="#1f2840"/><text x="845" y="420" fill="#ffd3a8">bugs.md 🏆</text>
+    </g>
+    <text x="560" y="476" fill="#8a96b3" font-size="16" text-anchor="middle">Agents never call each other directly: they read and write these files</text>
+  </svg>
+</section>
+
+<!-- 6. How they talk in each tool -->
+<section class="slide">
+  <div class="kicker">Part 2 · The squad</div>
+  <h2>Same squad, any tool</h2>
+  <table>
+    <tr><th></th><th>Claude Code</th><th>GitHub Copilot (VS Code)</th></tr>
+    <tr><td class="muted">Agents</td><td><code>.claude/agents/*.md</code><br/><span class="muted">subagents</span></td><td><code>.github/agents/*.agent.md</code><br/><span class="muted">custom agents</span></td></tr>
+    <tr><td class="muted">Orchestration</td><td><code>/squad</code> command runs the loop</td><td><strong>Squad Lead</strong> calls subagents, or click <strong>handoff</strong> buttons</td></tr>
+    <tr><td class="muted">Tools per agent</td><td><code>tools:</code> in frontmatter</td><td><code>tools: ['read', 'playwright/*']</code></td></tr>
+    <tr><td class="muted">MCP config</td><td><code>.mcp.json</code></td><td><code>.vscode/mcp.json</code></td></tr>
+    <tr><td class="muted">Shared rules</td><td colspan="2"><code>AGENTS.md</code>: roles, black-box rule, test conventions, bug format</td></tr>
+  </table>
+</section>
+
+<!-- 7. The challenge -->
+<section class="slide">
+  <div class="kicker">Part 3 · Your turn</div>
+  <div class="cols" style="grid-template-columns: 0.8fr 1.2fr">
+    <div>
+      <h2>The challenge</h2>
+      <div class="big-number">6</div>
+      <p style="margin-top:4px">hidden bugs in <strong>☕ Fika Shop</strong></p>
+      <div class="big-number" style="font-size:72px;margin-top:20px">30 min</div>
+      <p class="muted">Teams of 2 to 3</p>
+    </div>
+    <div>
+      <ul>
+        <li><strong>Black-box.</strong> No agent (or human) reads <code>app/</code></li>
+        <li><strong>Agents write the tests.</strong> You only tune configs, prompts, skills, MCPs</li>
+        <li><strong>Proof or it didn't happen:</strong> in <code>bugs.md</code> + a failing <code>BUG:</code> test</li>
+      </ul>
+      <table style="margin-top:18px;font-size:19px">
+        <tr><td>Real bug with a failing test</td><td class="pts">+3</td></tr>
+        <tr><td>Real bug without a test</td><td class="pts">+1</td></tr>
+        <tr><td>False positive</td><td class="pts neg">−1</td></tr>
+        <tr><td>Best squad improvement (vote)</td><td class="pts">+2</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Win by improving the squad -->
+<section class="slide">
+  <div class="kicker">Part 3 · Your turn</div>
+  <h2>How to win: upgrade your squad</h2>
+  <div class="three">
+    <div class="card"><h3>🎯 Sharper prompts</h3><p>Tell the Planner where bugs hide: edge values, repeated actions, totals that must match.</p></div>
+    <div class="card"><h3>🧑‍🔬 New specialists</h3><p>Add a validation hunter, a math checker or a "do it twice" agent.</p></div>
+    <div class="card"><h3>🛠️ Better tools</h3><p>Give an agent a new MCP or a skill, or take tools away to keep it focused.</p></div>
+  </div>
+  <div class="card" style="margin-top:28px">
+    <h3>🗣️ In the debrief, every team answers</h3>
+    <p style="font-size:20px">What did you change in your squad when it went wrong? Which agent was the weakest link?</p>
+  </div>
+</section>
+
+<!-- 9. Go -->
+<section class="slide title-slide">
+  <div class="kicker">Ready, set…</div>
+  <h1>Go! 🚀</h1>
+  <div class="chat" style="max-width:860px">
+    <div><span class="c">$</span> git clone https://github.com/farukeneskilic/devex-ai-qa-workshop.git</div>
+    <div><span class="c">$</span> cd devex-ai-qa-workshop &amp;&amp; git checkout -b team-&lt;name&gt;</div>
+    <div><span class="c">$</span> npm install &amp;&amp; npx playwright install chromium</div>
+    <div><span class="c">$</span> npm test <span class="r">  # starter test passes? you're ready</span></div>
+    <div style="margin-top:8px"><span class="a">Claude Code:</span> <span class="t">/squad</span> &nbsp;·&nbsp; <span class="a">Copilot:</span> <span class="t">pick “Squad Lead”</span></div>
+  </div>
+</section>
+
+</div></div>
+<div id="progress"></div>
+<div id="counter"></div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+  function render() {
+    slides.forEach((s, n) => s.classList.toggle('active', n === i));
+    document.getElementById('progress').style.width = ((i + 1) / slides.length) * 100 + '%';
+    document.getElementById('counter').textContent = `${i + 1} / ${slides.length}`;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  function go(d) { i = Math.max(0, Math.min(slides.length - 1, i + d)); render(); }
+  function fit() {
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    document.getElementById('stage').style.transform = `scale(${s})`;
+  }
+  document.addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') { i = 0; render(); }
+    if (e.key === 'End') { i = slides.length - 1; render(); }
+    if (e.key === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('a')) go(e.clientX < window.innerWidth / 3 ? -1 : 1); });
+  let tx = null;
+  document.addEventListener('touchstart', (e) => (tx = e.touches[0].clientX));
+  document.addEventListener('touchend', (e) => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); tx = null; });
+  window.addEventListener('resize', fit);
+  fit(); render();
+</script>
+</body>
+</html>
