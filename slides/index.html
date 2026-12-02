@@ -179,6 +179,7 @@
         <li>Each agent has <strong>one job</strong> and a focused prompt</li>
         <li><strong>Least privilege:</strong> only the tools it needs</li>
         <li>A <strong>sceptical reviewer</strong> checks the others</li>
+        <li>A <strong>read-only advisor</strong> answers questions</li>
         <li>Handoffs are files you can read and debug</li>
       </ul>
     </div>
@@ -200,9 +201,16 @@
     </defs>
 
     <!-- Squad lead -->
-    <rect x="410" y="0" width="300" height="56" rx="28" fill="#1f2840" stroke="#e9ecf3" stroke-dasharray="5 5"/>
-    <text x="560" y="34" fill="#e9ecf3" font-size="19" text-anchor="middle" font-weight="700">🎬 Squad Lead (orchestrator)</text>
-    <line x1="560" y1="58" x2="560" y2="92" stroke="#55607a" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="250" y="0" width="300" height="56" rx="28" fill="#1f2840" stroke="#e9ecf3" stroke-dasharray="5 5"/>
+    <text x="400" y="34" fill="#e9ecf3" font-size="19" text-anchor="middle" font-weight="700">🎬 Squad Lead (orchestrator)</text>
+    <line x1="400" y1="58" x2="400" y2="92" stroke="#55607a" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <!-- Advisor -->
+    <line x1="556" y1="28" x2="664" y2="28" stroke="#ffd36b" stroke-width="2" stroke-dasharray="4 4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="610" y="20" fill="#ffd36b" font-size="14" text-anchor="middle" font-weight="700">ask</text>
+    <rect x="670" y="0" width="330" height="56" rx="28" fill="#2a2614" stroke="#ffd36b" stroke-width="2"/>
+    <text x="835" y="25" fill="#ffd36b" font-size="19" text-anchor="middle" font-weight="700">🧠 Advisor</text>
+    <text x="835" y="45" fill="#d9cfa6" font-size="14" text-anchor="middle">read only · answers agents and you</text>
 
     <!-- agents -->
     <g font-family="inherit" text-anchor="middle">
@@ -255,7 +263,7 @@
       <rect x="570" y="392" width="170" height="44" rx="8" fill="#1f2840"/><text x="655" y="420" fill="#f27a8a">review.md</text>
       <rect x="760" y="392" width="170" height="44" rx="8" fill="#1f2840"/><text x="845" y="420" fill="#ffd3a8">bugs.md 🏆</text>
     </g>
-    <text x="560" y="476" fill="#8a96b3" font-size="16" text-anchor="middle">Agents never call each other directly: they read and write these files</text>
+    <text x="560" y="476" fill="#8a96b3" font-size="16" text-anchor="middle">Work is handed over through these files · questions go to the Advisor</text>
   </svg>
 </section>
 

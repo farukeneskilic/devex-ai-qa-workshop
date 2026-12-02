@@ -10,6 +10,8 @@ Build a squad of AI agents that work together and use tools to find the hidden b
                  ▲                            │
                  └────── changes needed ──────┘
              all talking through squad/*.md
+
+        🧠 Advisor (read only): any agent, or you, can ask it questions
 ```
 
 ## ⚡ Setup (5 min, do it before the timer starts)
@@ -33,6 +35,8 @@ Then open the repo in your tool:
 | **Cursor / other** | Use the prompts in `.github/agents/` | `.cursor/mcp.json` | Run the four roles one after another and paste each role's prompt |
 
 Shared rules for every agent are in [`AGENTS.md`](AGENTS.md).
+
+**Ask the Advisor.** The Advisor is read-only: it never writes files, it answers questions. Agents ask it when they're unsure about conventions, Playwright or earlier rounds. You can ask it too: in Claude Code say *"ask the advisor which scenarios are still uncovered"*, in Copilot pick **Advisor** in the dropdown.
 
 ## 🎯 The challenge (30 min)
 

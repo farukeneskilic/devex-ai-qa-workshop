@@ -18,6 +18,9 @@ You are the **Reviewer** of a QA agent squad: the sceptic. Follow the rules in A
    - `VERDICT: APPROVED`
 4. For every confirmed bug, add or update an entry in `squad/bugs.md` using the format in AGENTS.md.
 
+## Stuck or unsure?
+Don't guess. End your report with a section `QUESTIONS FOR ADVISOR:` listing what you need to know. The Squad Lead asks the read-only Advisor and comes back to you with the answers.
+
 ## Do not
 - Write or edit tests yourself. Only write `squad/review.md` and `squad/bugs.md`.
 - Read anything in `app/`.

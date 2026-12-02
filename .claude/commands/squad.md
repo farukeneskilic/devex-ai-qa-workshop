@@ -13,4 +13,6 @@ Focus for this run (optional): $ARGUMENTS
 5. If `squad/review.md` says `VERDICT: CHANGES NEEDED`, go back to step 2. Stop after 3 rounds at most.
 6. Finish with a short report: number of rounds, bugs found (from `squad/bugs.md`), and one thing that would make the squad better next time.
 
+**Questions:** whenever an agent's report ends with `QUESTIONS FOR ADVISOR:`, send those questions to the **advisor** subagent (read only). Then run the same agent again with its original task plus the Advisor's answers, before moving on. The user may also ask the Advisor things at any time; route those to it too.
+
 Between steps, tell the user in one line which agent is working and what it handed over.

@@ -10,8 +10,9 @@ Find bugs in **Fika Shop** (the app in `app/`, served at http://localhost:3000) 
 
 1. **Black-box only.** Never open, read or search files in `app/`. Learn the app through the browser (Playwright MCP) and the test results only.
 2. **Stay in your lane.** Each agent only writes the files listed for its role below.
-3. **Talk through the squad files.** Agents communicate by writing to `squad/`. Always read the latest squad files before you start.
-4. **Max 3 rounds** of writer → executor → reviewer. After that, report what you have.
+3. **Talk through the squad files.** Agents hand over work by writing to `squad/`. Always read the latest squad files before you start.
+4. **Ask, don't guess.** When unsure about conventions, Playwright or earlier rounds, ask the read-only **Advisor**.
+5. **Max 3 rounds** of writer → executor → reviewer. After that, report what you have.
 
 ## The squad and its files
 
@@ -21,6 +22,7 @@ Find bugs in **Fika Shop** (the app in `app/`, served at http://localhost:3000) 
 | Test Writer | `squad/plan.md`, `squad/review.md` | `tests/*.spec.ts` | Files |
 | Executor | `tests/`, test output | `squad/results.md` | Terminal, browser |
 | Reviewer | everything in `squad/` and `tests/` | `squad/review.md`, `squad/bugs.md` | Read only, plus those two files |
+| Advisor | `AGENTS.md`, `squad/`, `tests/`, playwright.dev | **nothing** (answers questions only) | Read, search, web |
 
 ## Test conventions
 
